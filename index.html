@@ -1320,5 +1320,46 @@ observeReveals();
   });
 })();
 </script>
+
+<style id="gdfa-spotlight-v3-style">
+/* GDFA-style soft spotlight halo, premium layered version, site colours.
+   Native arrow/pointer retained like GDFA; old dot/ring cursor removed. */
+#pc-dot,#pc-ring,#pc-label{display:none!important}
+@media (hover:hover) and (pointer:fine){
+ body.premium-cursor-on,body.premium-cursor-on *{cursor:auto!important}
+ body.premium-cursor-on a,body.premium-cursor-on button,body.premium-cursor-on [role="button"],body.premium-cursor-on label,body.premium-cursor-on summary{cursor:pointer!important}
+ body.premium-cursor-on input,body.premium-cursor-on textarea{cursor:text!important}
+ #gdfa-halo{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9998;opacity:0;transition:opacity .45s ease;will-change:transform}
+ #gdfa-halo.on{opacity:1}
+ #gdfa-halo i{position:absolute;left:0;top:0;border-radius:50%;transform:translate(-50%,-50%) scale(1);transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+ #gdfa-halo .amb{width:560px;height:560px;background:radial-gradient(circle,rgba(255,176,58,.16) 0%,rgba(249,115,22,.10) 34%,rgba(249,115,22,.045) 58%,rgba(249,115,22,0) 74%);filter:blur(6px)}
+ #gdfa-halo .core{width:340px;height:340px;background:radial-gradient(circle,rgba(253,186,116,.34) 0%,rgba(255,176,58,.24) 24%,rgba(249,115,22,.13) 48%,rgba(249,115,22,.05) 66%,rgba(249,115,22,0) 78%);mix-blend-mode:screen}
+ #gdfa-halo .sheen{width:190px;height:190px;background:conic-gradient(from 0deg,transparent 0deg,rgba(253,186,116,.20) 55deg,transparent 120deg,rgba(255,176,58,.14) 210deg,transparent 300deg);-webkit-mask:radial-gradient(circle,transparent 58%,#000 66%,transparent 78%);mask:radial-gradient(circle,transparent 58%,#000 66%,transparent 78%);animation:gdfaSpin 9s linear infinite}
+ @keyframes gdfaSpin{to{rotate:360deg}}
+ #gdfa-halo.clickable .core{transform:translate(-50%,-50%) scale(1.22)}
+ #gdfa-halo.clickable .amb{transform:translate(-50%,-50%) scale(1.12)}
+ #gdfa-halo.down .core{transform:translate(-50%,-50%) scale(.82)}
+ #gdfa-halo.down .amb{transform:translate(-50%,-50%) scale(.9)}
+}
+@media (prefers-reduced-motion:reduce){#gdfa-halo{display:none!important}}
+</style>
+<script id="gdfa-spotlight-v3">
+(function(){
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ var h=document.createElement('div');h.id='gdfa-halo';
+ h.innerHTML='<i class="amb"></i><i class="core"></i><i class="sheen"></i>';
+ document.body.appendChild(h);
+ var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,raf=null;
+ function loop(){x+=(tx-x)*.085;y+=(ty-y)*.085;h.style.transform='translate3d('+x+'px,'+y+'px,0)';
+  if(Math.abs(tx-x)>.4||Math.abs(ty-y)>.4) raf=requestAnimationFrame(loop); else raf=null;}
+ addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;h.classList.add('on');
+  h.classList.toggle('clickable',!!e.target.closest('a,button,[role="button"],label,summary,input,select,textarea'));
+  if(!raf) raf=requestAnimationFrame(loop);} ,{passive:true});
+ addEventListener('pointerdown',function(){h.classList.add('down')});
+ addEventListener('pointerup',function(){h.classList.remove('down')});
+ document.documentElement.addEventListener('mouseleave',function(){h.classList.remove('on')});
+})();
+</script>
 </body>
 </html>
