@@ -1253,5 +1253,43 @@ observeReveals();
     requestAnimationFrame(loop)})();
 })();
 </script>
+
+<style id="gdfa-hover-style">
+@media (hover:hover) and (pointer:fine){
+  a,button,[role="button"]{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,filter .35s ease,background-position .5s ease,color .3s ease,border-color .3s ease!important}
+  a:hover,button:hover,[role="button"]:hover{transform:translateY(-2px);filter:brightness(1.08) saturate(1.1);box-shadow:0 12px 32px -10px rgba(245,158,11,.55),0 6px 18px -6px rgba(249,115,22,.45)}
+  a:active,button:active{transform:translateY(0) scale(.98)}
+  nav a,header a{position:relative}
+  nav a::after,header a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;border-radius:99px;background:linear-gradient(90deg,#fde68a,#f59e0b,#ea580c);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+  nav a:hover::after,header a:hover::after{transform:scaleX(1);transform-origin:left}
+  article,[class*="card" i]{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,border-color .35s ease!important;will-change:transform}
+  article:hover,[class*="card" i]:hover{transform:translateY(-8px);border-color:rgba(245,158,11,.55)!important;box-shadow:0 24px 48px -18px rgba(217,119,6,.5),0 12px 28px -12px rgba(249,115,22,.45),0 0 0 1px rgba(245,158,11,.25)}
+  img{transition:transform .6s cubic-bezier(.22,1,.36,1),filter .4s ease}
+  article:hover img,[class*="card" i]:hover img,a:hover img{transform:scale(1.05);filter:saturate(1.12)}
+  .gdfa-spot{position:relative}
+  .gdfa-spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(420px circle at var(--gdfa-x,50%) var(--gdfa-y,50%),rgba(245,158,11,.18),rgba(253,230,138,.10) 40%,transparent 65%);z-index:1}
+  .gdfa-spot:hover::before{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){a,button,article,img{transition:none!important}}
+</style>
+<script id="gdfa-hover-script">
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('article,[class*="card" i]');
+  els.forEach(function(el){
+    el.classList.add('gdfa-spot');
+    el.addEventListener('mousemove',function(e){
+      var r=el.getBoundingClientRect();
+      var x=e.clientX-r.left,y=e.clientY-r.top;
+      el.style.setProperty('--gdfa-x',x+'px');
+      el.style.setProperty('--gdfa-y',y+'px');
+      var rx=((y/r.height)-.5)*-5, ry=((x/r.width)-.5)*5;
+      el.style.transform='perspective(900px) translateY(-8px) rotateX('+rx+'deg) rotateY('+ry+'deg)';
+    },{passive:true});
+    el.addEventListener('mouseleave',function(){el.style.transform='';});
+  });
+})();
+</script>
 </body>
 </html>
