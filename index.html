@@ -1291,5 +1291,34 @@ observeReveals();
   });
 })();
 </script>
+
+<style id="gdfa-hover-v2">
+@media (hover:hover) and (pointer:fine){
+  button{position:relative;overflow:hidden}
+  button::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .65s cubic-bezier(.22,1,.36,1);pointer-events:none}
+  button:hover::after{left:130%}
+  article:hover,[class*="card" i]:hover{box-shadow:0 32px 64px -20px rgba(245,158,11,.45),0 14px 34px -12px rgba(245,158,11,.45),inset 0 0 0 1px rgba(245,158,11,.65),0 0 42px -8px rgba(245,158,11,.45)!important}
+  .gdfa-spot::before{background:radial-gradient(560px circle at var(--gdfa-x,50%) var(--gdfa-y,50%),rgba(245,158,11,.45),transparent 62%)!important}
+  h1,h2,h3{transition:filter .35s ease}
+  h1:hover,h2:hover,h3:hover{filter:drop-shadow(0 6px 22px rgba(245,158,11,.45))}
+  article:hover img,[class*="card" i]:hover img{transform:scale(1.08) rotate(.6deg)}
+  a:hover,button:hover{box-shadow:0 16px 40px -12px rgba(245,158,11,.45),0 0 28px -6px rgba(245,158,11,.45)}
+}
+</style>
+<script id="gdfa-hover-v2-script">
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('button,a').forEach(function(el){
+    el.addEventListener('mousemove',function(e){
+      var r=el.getBoundingClientRect();
+      if(r.width>320||r.height>90) return;
+      var x=(e.clientX-r.left-r.width/2)*.14, y=(e.clientY-r.top-r.height/2)*.22;
+      el.style.transform='translate('+x+'px,'+(y-2)+'px)';
+    },{passive:true});
+    el.addEventListener('mouseleave',function(){el.style.transform='';});
+  });
+})();
+</script>
 </body>
 </html>
